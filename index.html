@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos base y estilos globales del proyecto -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El gran Truco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles/index.css" />
+</head>
+<body class="pool-page min-h-screen flex items-center justify-center px-4">
+
+  <!-- Botón flotante para cerrar sesión desde la portada -->
+  <div id="power-wrapper" class="power-btn-wrapper hidden">
+    <button id="btn-power" class="power-btn" aria-label="Cerrar sesión">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/>
+        <line x1="12" y1="2" x2="12" y2="12"/>
+      </svg>
+    </button>
+    <span class="power-tooltip">Salir / Cerrar sesión</span>
+  </div>
+
+  <!-- Sección de autenticación: login y registro en un mismo formulario -->
+  <main id="seccion-login" class="table-panel w-full max-w-sm">
+    <h1 class="game-title">El gran Truco</h1>
+
+    <form id="form-auth" class="auth-form" novalidate>
+      <label class="auth-label">
+        Usuario
+        <input id="input-usuario" type="text" class="auth-input" autocomplete="username" />
+      </label>
+      <label class="auth-label">
+        Contraseña
+        <input id="input-password" type="password" class="auth-input" autocomplete="current-password" />
+      </label>
+
+      <p id="auth-mensaje" class="auth-message"></p>
+
+      <button type="submit" id="btn-submit" class="cream-btn">Iniciar sesión</button>
+      <button type="button" id="btn-toggle" class="create-account-btn">¿No tenés cuenta? Registrate</button>
+    </form>
+  </main>
+
+  <!-- Sección de menú principal visible cuando ya hay sesión iniciada -->
+  <main id="seccion-menu" class="table-panel w-full max-w-sm hidden">
+    <h1 class="game-title">El gran Truco</h1>
+    <p id="bienvenida" class="section-subtitle mt-2"></p>
+
+    <nav class="menu-list mt-6">
+      <button type="button" id="btn-nueva-partida" class="cream-btn">Nueva partida</button>
+      <a href="pages/partida.html?resume=1" id="btn-volver-partida" class="cream-btn hidden">Volver a la partida</a>
+      <a href="pages/cartas.html" class="cream-btn">Cartas</a>
+      <a href="pages/historial.html" class="cream-btn">Historial de partidas</a>
+    </nav>
+  </main>
+
+  <!-- Lógica de autenticación y cambio dinámico de secciones -->
+  <script type="module" src="scripts/auth.js"></script>
+</body>
+</html>

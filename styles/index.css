@@ -1,0 +1,263 @@
+/* Tipografías decorativas con estilo de baraja española. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Marcellus&display=swap");
+
+/* Reset básico para consistencia entre navegadores. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fuente principal para toda la UI. */
+html {
+  font-family: "Marcellus", "Palatino Linotype", serif;
+}
+
+/* Altura mínima para sostener layouts centrados. */
+body {
+  min-height: 100vh;
+}
+
+/* Fondo principal estilo paño de mesa de pool. */
+.pool-page {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(145deg, #0c5a2a 0%, #0a4a23 55%, #083c1d 100%);
+}
+
+/* Tarjeta base translúcida para paneles de contenido. */
+.table-panel {
+  width: 100%;
+  background: rgba(8, 29, 15, 0.62);
+  border: 1px solid rgba(250, 243, 221, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+  padding: 2rem;
+  color: #f7f1dc;
+}
+
+/* Título protagonista usado en la portada. */
+.game-title {
+  font-family: "Cinzel Decorative", "Palatino Linotype", serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1;
+  text-align: center;
+  color: #fff7d9;
+  letter-spacing: 0.06em;
+}
+
+/* Títulos secundarios para páginas internas. */
+.section-title {
+  font-family: "Cinzel Decorative", "Palatino Linotype", serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  text-align: center;
+  color: #fff7d9;
+  letter-spacing: 0.04em;
+}
+
+/* Subtítulo descriptivo bajo cada encabezado. */
+.section-subtitle {
+  font-family: "Marcellus", "Palatino Linotype", serif;
+  margin-top: 0.5rem;
+  text-align: center;
+  color: #f0e7c4;
+}
+
+/* Layout vertical para listas de botones/menu. */
+.menu-list {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* Botón principal color crema con alto contraste. */
+.cream-btn {
+  display: block;
+  width: 100%;
+  font-family: "Marcellus", "Palatino Linotype", serif;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid #e4d8b6;
+  background: linear-gradient(180deg, #f8efd8 0%, #eee2c2 100%);
+  color: #163f26;
+  font-weight: 700;
+  padding: 0.78rem 1rem;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+/* Estado hover leve para feedback visual. */
+.cream-btn:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+/* Chips de filtros (palos/valores) en página de cartas. */
+.cream-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: "Marcellus", "Palatino Linotype", serif;
+  border: 1px solid #e4d8b6;
+  border-radius: 10px;
+  background: #f8efd8;
+  color: #163f26;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Contenedor visual de barra de navegación superior. */
+.top-nav-shell {
+  border-radius: 16px;
+  border: 1px solid rgba(250, 243, 221, 0.25);
+  background: rgba(8, 29, 15, 0.78);
+  backdrop-filter: blur(4px);
+  padding: 0.45rem;
+}
+
+/* Lista flexible para links del nav superior. */
+.top-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* Ítem del nav con ancho mínimo para mantener legibilidad. */
+.top-nav-item {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Grilla responsive donde se renderizan las cartas. */
+.cards-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Formulario de autenticación. */
+.auth-form {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* Etiquetas de campos del formulario. */
+.auth-label {
+  color: #f7f1dc;
+  font-size: 0.95rem;
+}
+
+/* Inputs base para usuario y contraseña. */
+.auth-input {
+  width: 100%;
+  margin-top: 0.35rem;
+  border-radius: 12px;
+  border: 1px solid #e4d8b6;
+  padding: 0.7rem 0.85rem;
+  background: #f8efd8;
+  color: #163f26;
+  font-size: 1rem;
+}
+
+/* Realce visual al enfocar inputs. */
+.auth-input:focus {
+  outline: 2px solid rgba(245, 232, 193, 0.7);
+  outline-offset: 1px;
+}
+
+/* Estado de error en campos inválidos. */
+.auth-input.error {
+  border-color: #cf3d3d;
+  background: #ffe4e4;
+  color: #7e1f1f;
+}
+
+/* Mensaje informativo o de error del formulario. */
+.auth-message {
+  min-height: 1.4rem;
+  font-size: 0.95rem;
+  color: #f8e2a8;
+}
+
+/* Variante de color para mensajes de error. */
+.auth-message.error {
+  color: #ffd0d0;
+}
+
+/* Botón textual para alternar a registro. */
+.create-account-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #f6eabc;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: "Marcellus", "Palatino Linotype", serif;
+  font-size: 0.98rem;
+}
+
+/* Hover del botón de crear cuenta. */
+.create-account-btn:hover {
+  color: #fff4d5;
+}
+
+/* Posicionamiento del botón de power (logout). */
+.power-btn-wrapper {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 200;
+}
+
+/* Botón circular de cierre de sesión. */
+.power-btn {
+  background: transparent;
+  border: 2px solid #cf3d3d;
+  cursor: pointer;
+  color: #cf3d3d;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 140ms, color 140ms;
+  padding: 0;
+}
+
+/* Estado hover del botón de power. */
+.power-btn:hover {
+  background: #cf3d3d;
+  color: #fff;
+}
+
+/* Tooltip de ayuda para el botón de power. */
+.power-tooltip {
+  position: absolute;
+  right: 0;
+  top: 3.2rem;
+  background: rgba(8, 29, 15, 0.92);
+  color: #f7f1dc;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border: 1px solid rgba(250, 243, 221, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms;
+}
+
+/* Muestra tooltip al pasar por el wrapper. */
+.power-btn-wrapper:hover .power-tooltip {
+  opacity: 1;
+}
+
+/* Ajuste de la grilla de cartas en pantallas medianas/grandes. */
+@media (min-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

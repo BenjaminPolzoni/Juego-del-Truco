@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partida — Truco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../styles/index.css" />
+</head>
+<body class="relative h-screen w-full bg-emerald-900 overflow-hidden flex flex-col select-none">
+
+  <!-- Botón power -->
+  <div class="power-btn-wrapper">
+    <button id="btn-power" class="power-btn" aria-label="Cerrar sesión">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/><line x1="12" y1="2" x2="12" y2="12"/>
+      </svg>
+    </button>
+    <span class="power-tooltip">Salir / Cerrar sesión</span>
+  </div>
+
+  <!-- MODAL: elegir límite -->
+  <div id="modal-limite" class="absolute inset-0 z-50 flex items-center justify-center bg-black/70">
+    <div class="table-panel w-full max-w-xs text-center">
+      <h2 class="section-title mb-4">¿A cuántos puntos?</h2>
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <button class="cream-btn btn-limite" data-pts="30">30 puntos</button>
+        <button class="cream-btn btn-limite" data-pts="50">50 puntos</button>
+        <button class="cream-btn btn-limite" data-pts="60">60 puntos</button>
+        <button class="cream-btn btn-limite" data-pts="100">100 puntos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: confirmación rendirse -->
+  <div id="modal-rendirse" class="absolute inset-0 z-50 hidden items-center justify-center bg-black/70">
+    <div class="table-panel w-full max-w-xs text-center">
+      <h2 class="section-title text-xl mb-2">¿Seguro que te rendís?</h2>
+      <p class="section-subtitle mb-6">El bot ganará la partida.</p>
+      <div class="flex gap-3">
+        <button id="btn-rendirse-confirmar" class="cream-btn">Sí, me rindo</button>
+        <button id="btn-rendirse-cancelar" class="cream-btn" style="background:linear-gradient(180deg,#4a5568,#2d3748);color:#fff;border-color:#4a5568">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: fin de partida -->
+  <div id="modal-fin" class="absolute inset-0 z-50 hidden items-center justify-center bg-black/70">
+    <div class="table-panel w-full max-w-xs text-center">
+      <h2 id="fin-titulo" class="game-title text-3xl mb-2"></h2>
+      <p id="fin-puntaje" class="section-subtitle mb-6"></p>
+      <button id="btn-jugar-de-nuevo" class="cream-btn">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <!-- LAYOUT PRINCIPAL -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Sidebar izquierdo: marcador -->
+    <aside class="flex flex-col justify-between p-4 w-36 bg-black/20 backdrop-blur-md shrink-0">
+      <div>
+        <p class="text-amber-200 text-xs font-bold uppercase tracking-widest mb-3">Marcador</p>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between text-amber-100">
+            <span>Vos</span>
+            <span id="pts-jugador" class="font-bold text-white">0</span>
+          </div>
+          <div class="flex justify-between text-amber-100">
+            <span>Bot</span>
+            <span id="pts-bot" class="font-bold text-white">0</span>
+          </div>
+          <div class="flex justify-between text-amber-100/60 text-xs mt-1">
+            <span>Límite</span>
+            <span id="pts-limite">—</span>
+          </div>
+        </div>
+        <div class="mt-4 text-xs text-amber-200/70">
+          <p>Ronda <span id="num-ronda">1</span></p>
+          <p>Mano <span id="num-mano">1</span></p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="btn-salir-guardar" class="cream-btn text-sm">Salir y guardar</button>
+        <button id="btn-rendirse" class="cream-btn text-sm">Rendirse</button>
+        <!-- Después de btn-rendirse -->
+        <div class="mt-2">
+          <p class="text-amber-200/40 text-xs uppercase tracking-widest mb-1">Log</p>
+          <div id="log-acciones"
+               class="bg-black/20 rounded-lg border border-white/10 p-1.5 overflow-y-auto flex flex-col gap-0.5"
+               style="height:6.5rem; font-size:0.6rem; line-height:1.35;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Centro: mesa -->
+    <main class="flex-1 flex flex-col justify-between py-4 px-2">
+
+      <!-- Mano del bot -->
+      <div class="flex justify-center gap-3 items-start pt-2">
+        <div id="mano-bot" class="flex gap-3"></div>
+      </div>
+
+      <!-- Zona central -->
+      <div class="flex flex-col items-center gap-2">
+
+        <!-- Historial de manos jugadas en esta ronda -->
+        <div id="historial-manos" class="flex gap-5 min-h-[3.5rem] items-end justify-center"></div>
+
+        <!-- Mano actual -->
+        <div class="flex gap-8 items-center min-h-[8rem]">
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-amber-200/60 text-xs">Bot</span>
+            <div id="carta-jugada-bot" class="w-20 h-28 rounded-xl border-2 border-dashed border-emerald-600/40 flex items-center justify-center text-emerald-600/30 text-xs"></div>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span class="text-amber-200/60 text-xs">Vos</span>
+            <div id="carta-jugada-jugador" class="w-20 h-28 rounded-xl border-2 border-dashed border-emerald-600/40 flex items-center justify-center text-emerald-600/30 text-xs"></div>
+          </div>
+        </div>
+
+        <p id="mensaje-mesa" class="text-amber-200 text-sm font-semibold min-h-[1.5rem] text-center px-4"></p>
+        <button id="btn-siguiente-mano" class="cream-btn hidden max-w-[180px] text-sm">Siguiente mano →</button>
+      </div>
+
+      <!-- Mano del jugador -->
+      <div class="flex justify-center items-end pb-2 gap-4">
+        <div id="mano-jugador" class="flex gap-4"></div>
+        <!-- panel-chat va aquí -->
+        <div id="panel-chat" class="flex flex-col" style="width:13rem;">
+          <div id="chat-mensajes"
+               class="bg-black/25 rounded-xl border border-white/10 p-2 flex flex-col gap-0.5 overflow-y-auto"
+               style="height:6rem; font-size:0.68rem; line-height:1.4;"></div>
+          <div class="flex gap-1 mt-1">
+            <input id="chat-input" type="text" maxlength="80"
+                   placeholder="Decile algo al bot…" autocomplete="off"
+                   class="flex-1 rounded-lg border border-white/20 bg-black/30 text-amber-100 placeholder-amber-200/30 px-2 py-1 text-xs outline-none focus:border-amber-400/50" />
+            <button id="btn-chat-enviar"
+                    class="rounded-lg bg-amber-700 hover:bg-amber-600 text-white px-3 py-1 text-xs font-bold">
+              ↵
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sidebar derecho: cantos -->
+    <aside class="flex flex-col gap-2 p-4 w-40 bg-black/20 backdrop-blur-md shrink-0 justify-center">
+      <p class="text-amber-200 text-xs font-bold uppercase tracking-widest mb-1 text-center">Cantos</p>
+
+      <button id="btn-envido"       class="canto-btn bg-sky-700   hover:bg-sky-600">Envido</button>
+      <button id="btn-real-envido"  class="canto-btn bg-sky-800   hover:bg-sky-700">Real Envido</button>
+      <button id="btn-falta-envido" class="canto-btn bg-sky-900   hover:bg-sky-800">Falta Envido</button>
+
+      <hr class="border-white/10 my-1"/>
+
+      <button id="btn-truco"   class="canto-btn bg-orange-700 hover:bg-orange-600">Truco</button>
+      <button id="btn-retruco" class="canto-btn bg-orange-800 hover:bg-orange-700 hidden">Retruco</button>
+      <button id="btn-vale4"   class="canto-btn bg-red-800    hover:bg-red-700    hidden">Vale Cuatro</button>
+
+      <hr class="border-white/10 my-1"/>
+
+      <div id="zona-respuesta" class="flex flex-col gap-2 hidden">
+        <p class="text-amber-200/70 text-xs text-center">Responder:</p>
+        <button id="btn-quiero"          class="canto-btn bg-green-700 hover:bg-green-600">Quiero</button>
+        <button id="btn-no-quiero"       class="canto-btn bg-red-700   hover:bg-red-600">No Quiero</button>
+        <button id="btn-respuesta-vale4" class="canto-btn bg-red-900   hover:bg-red-800 hidden">Vale Cuatro</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <style>
+    .canto-btn {
+      color: #fff;
+      border-radius: 10px;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: "Marcellus", serif;
+      transition: background 120ms;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+    .canto-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .carta-jugador {
+      width: 5.5rem;
+      height: 8rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      transition: transform 200ms, box-shadow 200ms;
+      cursor: pointer;
+      object-fit: cover;
+      display: block;
+    }
+    .carta-jugador:hover { transform: translateY(-2rem); box-shadow: 0 16px 28px rgba(0,0,0,0.55); }
+    .carta-jugador.jugada { opacity: 0.35; cursor: not-allowed; pointer-events: none; transform: none; }
+    .carta-bot-back {
+      width: 4rem;
+      height: 5.5rem;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #1e3a5f, #0f2440);
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .carta-bot-back.jugada { opacity: 0.2; }
+    .carta-zona { width: 5rem; height: 7rem; border-radius: 8px; object-fit: cover; }
+    /* Historial de manos */
+    .hist-par { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .hist-cartas { display: flex; gap: 4px; }
+    .hist-carta { width: 2.4rem; height: 3.4rem; border-radius: 6px; object-fit: cover; opacity: 0.85; }
+    .hist-badge {
+      font-size: 0.6rem; font-weight: 700; padding: 1px 6px;
+      border-radius: 999px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .hist-badge.jugador { background: #16a34a; color: #fff; }
+    .hist-badge.bot     { background: #dc2626; color: #fff; }
+    .hist-badge.empate  { background: #78716c; color: #fff; }
+    /* Flash en marcador */
+    @keyframes flash-pts { 0%,100%{opacity:1} 30%{opacity:0} 60%{opacity:1} }
+    .flash { animation: flash-pts 0.6s ease; }
+
+    /* Chat (scrollbar) */
+    #chat-mensajes { scrollbar-width: thin; }
+    #chat-mensajes::-webkit-scrollbar { width: 6px; }
+    #chat-mensajes::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; }
+  </style>
+
+  <script src="../scripts/logout.js"></script>
+  <script type="module" src="../scripts/partida.js"></script>
+</body>
+</html>

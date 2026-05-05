@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos, Tailwind y hoja de estilos global -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../styles/index.css" />
+</head>
+<body class="pool-page min-h-screen flex items-start justify-center px-4 pt-28">
+    <!-- Botón flotante para cerrar sesión en esta pantalla -->
+  <div class="power-btn-wrapper">
+    <button id="btn-power" class="power-btn" aria-label="Cerrar sesión">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/>
+        <line x1="12" y1="2" x2="12" y2="12"/>
+      </svg>
+    </button>
+    <span class="power-tooltip">Salir / Cerrar sesión</span>
+  </div>
+        <!-- Navegación superior entre secciones principales -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[min(92%,56rem)] z-50">
+        <div class="top-nav-shell">
+            <ul class="top-nav-list">
+            <li class="top-nav-item">
+                <a href="../index.html" class="cream-btn">
+                INICIO
+                </a>
+            </li>
+            <li class="top-nav-item">
+                <a href="partida.html" class="cream-btn">
+                Partida
+                </a>
+            </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Contenido principal de filtrado y listado de cartas -->
+    <main class="table-panel max-w-4xl">
+        <h1 class="section-title">Cartas</h1>
+        <p class="section-subtitle">Selecciona filtros para ver las cartas</p>
+
+        <!-- Filtros del mazo por palo y valor -->
+        <section id="filtros" class="mt-6 flex flex-col gap-4">
+            <div>
+                <p class="text-sm font-semibold text-amber-100 uppercase tracking-wide mb-2">Palo</p>
+                <div class="flex flex-wrap gap-2">
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="suit" value="clubs" class="accent-emerald-700"> Bastos
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="suit" value="coins" class="accent-emerald-700"> Oros
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="suit" value="cups" class="accent-emerald-700"> Copas
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="suit" value="swords" class="accent-emerald-700"> Espadas
+                    </label>
+                </div>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-amber-100 uppercase tracking-wide mb-2">Valor</p>
+                <div class="flex flex-wrap gap-2">
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="ace" class="accent-emerald-700"> As
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="two" class="accent-emerald-700"> 2
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="three" class="accent-emerald-700"> 3
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="four" class="accent-emerald-700"> 4
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="five" class="accent-emerald-700"> 5
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="six" class="accent-emerald-700"> 6
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="seven" class="accent-emerald-700"> 7
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="ten" class="accent-emerald-700"> 10
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="knight" class="accent-emerald-700"> Caballo
+                    </label>
+                    <label class="cream-chip cursor-pointer text-sm">
+                        <input type="checkbox" name="value" value="king" class="accent-emerald-700"> Rey
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acciones de búsqueda y limpieza de filtros -->
+        <div class="mt-6 flex justify-center gap-3">
+            <button id="btn-buscar" class="cream-btn max-w-[220px]">Buscar</button>
+            <button id="btn-limpiar" class="cream-btn max-w-[220px]">Limpiar</button>
+        </div>
+
+        <!-- Contenedor donde JS renderiza las cartas resultantes -->
+        <div id="cards" class="cards-grid"></div>
+    </main>
+    <!-- Script de lógica de filtrado y render de cartas -->
+<script type="module" src="../scripts/index.js"></script>
+    <!-- Script de cierre de sesión global -->
+<script src="../scripts/logout.js"></script>
+</body>
+</html>

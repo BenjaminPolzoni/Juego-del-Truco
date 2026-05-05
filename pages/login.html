@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos y estilos globales del proyecto -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../styles/index.css" />
+</head>
+<body class="pool-page min-h-screen flex items-center justify-center px-4">
+  <!-- Panel de autenticación de usuario -->
+  <main class="table-panel max-w-xl">
+    <h1 class="section-title">Login</h1>
+    <p class="section-subtitle">Ingresa con tu cuenta para jugar</p>
+
+    <!-- Formulario de inicio de sesión y registro básico -->
+    <form id="login-form" class="auth-form" novalidate>
+      <label class="auth-label" for="name">Name
+        <input class="auth-input" id="name" name="name" type="text" autocomplete="username" required />
+      </label>
+
+      <label class="auth-label" for="password">Password
+        <input class="auth-input" id="password" name="password" type="password" autocomplete="current-password" required />
+      </label>
+
+      <p id="auth-message" class="auth-message" aria-live="polite"></p>
+
+      <button type="submit" class="cream-btn">Iniciar sesion</button>
+      <button id="btn-crear-cuenta" type="button" class="create-account-btn">Crear cuenta</button>
+    </form>
+  </main>
+  <!-- Script con la validación de localStorage y sesión -->
+  <script type="module" src="../scripts/login.js"></script>
+</body>
+</html>

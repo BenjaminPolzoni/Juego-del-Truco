@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial — El gran Truco</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../styles/index.css" />
+</head>
+<body class="pool-page min-h-screen flex items-start justify-center px-4 py-10">
+
+  <div class="power-btn-wrapper">
+    <button id="btn-power" class="power-btn" aria-label="Cerrar sesión">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/><line x1="12" y1="2" x2="12" y2="12"/>
+      </svg>
+    </button>
+    <span class="power-tooltip">Salir / Cerrar sesión</span>
+  </div>
+
+  <main class="table-panel w-full max-w-lg">
+    <h1 class="section-title">Historial de partidas</h1>
+    <p class="section-subtitle mt-1">Tus últimas partidas jugadas</p>
+
+    <div id="lista-historial" class="mt-6 flex flex-col gap-3"></div>
+
+    <p id="sin-partidas" class="hidden text-center text-amber-200/60 mt-8">Todavía no jugaste ninguna partida.</p>
+
+    <div class="mt-6 flex gap-3">
+      <a href="../index.html" class="cream-btn">← Volver al menú</a>
+      <button id="btn-limpiar-historial" class="cream-btn" style="background:linear-gradient(180deg,#4a5568,#2d3748);color:#fff;border-color:#4a5568">Limpiar historial</button>
+    </div>
+  </main>
+
+  <style>
+    .partida-card {
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      background: rgba(8, 29, 15, 0.5);
+      border: 2px solid;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .partida-card.gano  { border-color: #16a34a; }
+    .partida-card.perdio { border-color: #dc2626; }
+    .partida-card.en-curso,
+    .partida-card.inconclusa { border-color: #9ca3af; }
+
+    .resultado-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .resultado-badge.gano  { background: #16a34a; color: #fff; }
+    .resultado-badge.perdio { background: #dc2626; color: #fff; }
+    .resultado-badge.en-curso,
+    .resultado-badge.inconclusa { background: #6b7280; color: #fff; }
+
+    /* Chat historial (para historial.html) */
+    .chat-hist { display:none; flex-direction:column; gap:3px; margin-top:.5rem;
+      padding:.5rem .7rem; background:rgba(0,0,0,.25); border-radius:10px;
+      border:1px solid rgba(255,255,255,.08); max-height:7rem; overflow-y:auto;
+      font-size:.68rem; }
+    .chat-hist.abierto { display:flex; }
+    .chat-msg-j { color:#fde68a; text-align:right; }
+    .chat-msg-b { color:#93c5fd; }
+  </style>
+
+  <script src="../scripts/logout.js"></script>
+  <script type="module" src="../scripts/historial.js"></script>
+</body>
+</html>
